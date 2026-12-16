@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自由圈客｜员工操作泳道图（合规报审预览）</title>
+  <style>
+    :root{--ink:#152c49;--sub:#60718a;--line:#d8e1eb;--blue:#1769aa;--blue-bg:#eaf4fb;--green:#176c47;--green-bg:#eaf6ef;--orange:#9a4b08;--orange-bg:#fff3e6;--paper:#fff;--canvas:#f2f5f9;--gray:#f5f7fa}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .top{padding:26px 30px 20px;background:linear-gradient(120deg,#122d4d,#1c4e79);color:#fff}.top-inner{max-width:1600px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.08em;color:#b8d6ee;font-weight:700}.title{margin:7px 0 5px;font-size:28px;line-height:1.3}.subtitle{margin:0;max-width:1100px;color:#dce9f4;font-size:14px;line-height:1.7}.toolbar{display:flex;gap:7px;align-items:center;justify-content:flex-end;margin-top:14px}.toolbar button{border:1px solid #7898b5;border-radius:5px;background:#244c70;color:#fff;padding:6px 10px;font-size:12px;cursor:pointer}.toolbar button:hover{background:#315e86}.zoom-label{min-width:45px;text-align:center;font-size:12px;color:#dce9f4}
+    main{max-width:1660px;margin:auto;padding:22px 24px 40px}.meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}.meta p{margin:0;color:var(--sub);font-size:13px;line-height:1.6}.legend{display:flex;gap:8px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:#fff;color:#41546d;font-size:11px;white-space:nowrap}.swatch{width:9px;height:9px;border-radius:2px}.swatch.sop{background:#66a9d2}.swatch.custom{background:#58a579}.swatch.review{background:#e2a04c}
+    .scroll-hint{display:none;margin:0 0 7px;color:var(--sub);font-size:11px}.viewer{overflow:auto;border:1px solid #d3dce7;border-radius:9px;background:#fff;box-shadow:0 8px 24px #1b36500d}.diagram{min-width:1510px;padding:14px;transform-origin:top left}.grid{display:grid;grid-template-columns:132px repeat(6,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+    .cell{min-height:90px;padding:11px 12px;background:#fff;font-size:12px;line-height:1.55}.cell p{margin:0 0 5px}.cell p:last-child{margin-bottom:0}.cell strong{font-weight:750}.header{display:flex;align-items:center;justify-content:center;min-height:52px;background:#edf2f7;color:#3d526b;font-size:12px;font-weight:750;text-align:center}.header .num{display:block;margin-bottom:3px;color:#77879a;font-size:10px;letter-spacing:.07em}.lane-name{display:flex;flex-direction:column;justify-content:center;min-height:120px;padding:13px;background:#f4f7fa;color:#243c59;font-weight:750}.lane-name small{margin-top:5px;color:#7b899b;font-size:10px;font-weight:500}.common{background:#fbfcfe}.branch{position:relative}.sop{background:var(--blue-bg);color:#174e75}.custom{background:var(--green-bg);color:#155b3b}.review{background:var(--orange-bg);color:#804000}.empty{background:#fafbfd}.branch-label{display:inline-flex;align-items:center;margin-bottom:6px;padding:2px 6px;border-radius:3px;background:#ffffffbd;font-size:10px;font-weight:750;letter-spacing:.03em}.stamp{display:inline-block;margin-top:5px;padding:2px 6px;border-radius:10px;background:#ffffffc7;color:#476178;font-size:10px}
+    .subhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line);background:#f8fafc}.subhead h2{margin:0;font-size:14px}.subhead p{margin:0;color:var(--sub);font-size:11px}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.control{padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#fff}.control h3{margin:0 0 6px;font-size:12px;color:#304762}.control p{margin:0;color:var(--sub);font-size:11px;line-height:1.6}.control.data{border-top:3px solid #6d9dc2}.control.privacy{border-top:3px solid #8b80bd}.control.contact{border-top:3px solid #daa25d}.control.audit{border-top:3px solid #6ba982}.foot{margin:14px 2px 0;color:#718096;font-size:11px;line-height:1.6}
+    @media(max-width:760px){.top{padding:20px 16px}.title{font-size:23px}main{padding:16px 12px 28px}.meta{align-items:flex-start;flex-direction:column}.scroll-hint{display:block}.controls{grid-template-columns:1fr 1fr}.toolbar{justify-content:flex-start}}
+    @media print{body{background:#fff}.top{padding:15px 20px;background:#fff;color:var(--ink);border-bottom:2px solid #254f77}.eyebrow,.subtitle{color:#52677e}.toolbar,.scroll-hint{display:none}main{max-width:none;padding:12px}.viewer{overflow:visible;border:0;box-shadow:none}.diagram{transform:none!important;min-width:0;padding:0}.grid{grid-template-columns:100px repeat(6,minmax(0,1fr));}.cell{font-size:9px;padding:6px;min-height:75px}.lane-name{min-height:88px}.controls{grid-template-columns:repeat(4,1fr)}.control{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="eyebrow">合规报审预览 · 阶段一 · 一线员工</div>
+      <h1 class="title">自由圈客：GWork 与浏览器服务清单员工操作泳道图</h1>
+      <p class="subtitle">共同流程完成客群确认后，明确分为“已有 SOP”与“自定义服务”两条路径。已有 SOP 直接进入其既有服务清单；只有自定义服务经过诉求确认、内容生成和初始合规审查后，进入浏览器端通用版客户服务清单。</p>
+      <div class="toolbar" aria-label="预览工具">
+        <button type="button" onclick="zoom(-.1)" aria-label="缩小">−</button><span id="zoomLabel" class="zoom-label">100%</span><button type="button" onclick="zoom(.1)" aria-label="放大">＋</button><button type="button" onclick="fitWidth()">适合窗口</button><button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="meta">
+      <p>阅读方向：从左向右按阶段推进；按行查看员工、GWork、浏览器清单、合规与 iSMP 的职责和交接。GWork 为公司既有私有化客户端，本图表达能力串联，不代表新增 GWork 页面。</p>
+      <div class="legend"><span><i class="swatch sop"></i>沿用既有 SOP</span><span><i class="swatch custom"></i>自定义服务 / 通用清单</span><span><i class="swatch review"></i>合规审查控制点</span></div>
+    </div>
+    <p class="scroll-hint">流程图较宽，可横向滑动查看；也可使用右上角“适合窗口”或放大、缩小。</p>
+    <section class="viewer" id="viewer" aria-label="自由圈客员工操作泳道图">
+      <div class="diagram" id="diagram">
+        <div class="grid">
+          <div class="header">角色 / 系统</div>
+          <div class="header"><div><span class="num">01 · 发起</span>描述需求</div></div>
+          <div class="header"><div><span class="num">02 · 圈客</span>条件澄清与客群呈现</div></div>
+          <div class="header"><div><span class="num">03 · 确认</span>确认客群 / 继续缩圈</div></div>
+          <div class="header" style="background:#dceef8;color:#164c73"><div><span class="num">04A · 已有 SOP</span>独立复用路径</div></div>
+          <div class="header" style="background:#def1e6;color:#155b3b"><div><span class="num">04B · 自定义服务</span>生成新服务包</div></div>
+          <div class="header"><div><span class="num">05 · 执行</span>触达、完成与结果回传</div></div>
+
+          <div class="lane-name">员工<small>一线客户经理 / 投顾</small></div>
+          <div class="cell common"><p>在既有 GWork 中用自然语言描述圈客条件和服务目的。</p><span class="stamp">例：找出近期满足条件的本人基础服务关系客户</span></div>
+          <div class="cell common"><p>回答 GWork 对圈客条件的必要澄清。</p><p>查看圈客数量、共同特征、命中 / 排除理由和客户画像。</p></div>
+          <div class="cell common"><p>确认结果，或补充条件继续缩圈。</p><p>决定是否将当日 / 近 7 日已联系客户继续纳入服务。</p></div>
+          <div class="cell branch sop"><span class="branch-label">已有 SOP</span><p>选择适用 SOP，直接打开该 SOP 对应的既有服务清单。</p><p><strong>无需再次输入或确认画像与话术规则。</strong></p></div>
+          <div class="cell branch custom"><span class="branch-label">自定义服务</span><p>选择电话、企微 RPA、企微一键群发中的一种或多种；也可按客户条件分配渠道。</p><p>用一句话描述服务诉求，按需补充画像与表达要求。</p></div>
+          <div class="cell common"><p>在对应服务清单直接执行电话或企微触达。</p><p>电话点击“完成服务”或企微发送成功，记为成功触达；无需二次触达判断。</p></div>
+
+          <div class="lane-name">GWork<small>既有私有化客户端 / Skill 串联</small></div>
+          <div class="cell common"><p>理解自然语言请求，调用自然语言圈客能力。</p><p>限定在员工本人基础服务关系客户范围。</p></div>
+          <div class="cell common"><p>澄清并执行可解析的圈客条件，生成可解释客群结果。</p><p>如需缩圈，根据新条件重新圈选并解释变化。</p></div>
+          <div class="cell common"><p>等待员工确认目标客群后进入服务方向选择。</p><p>保留本次条件、数量、命中 / 排除依据。</p></div>
+          <div class="cell branch sop"><span class="branch-label">沿用既有链路</span><p>调用已配置 SOP 与对应服务流程，直接跳转既有清单。</p><p>本期不进入自定义诉求补问、内容生成或通用清单。</p></div>
+          <div class="cell branch custom"><span class="branch-label">仅自定义进入</span><p>补问服务目标、期望客户动作、渠道等缺失信息，回显诉求确认卡。</p><p>按确认数据范围调用画像 / 诊断能力，生成所选渠道内容与素材，并发起初始合规审查。</p></div>
+          <div class="cell common"><p>将相应清单的服务批次、客户依据、内容 / 素材版本及服务结果关联起来。</p><p>不在浏览器清单中重新调用大模型生成内容。</p></div>
+
+          <div class="lane-name">浏览器服务清单<small>内部自研页面</small></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell branch sop"><span class="branch-label">既有 SOP 服务清单</span><p>按 SOP 已有页面和交互执行服务。</p><p>沿用其已定义的画像、话术、合规、服务结果与回传逻辑。</p></div>
+          <div class="cell branch custom"><span class="branch-label">通用版客户服务清单</span><p>只接收初始合规审查通过的内容。</p><p>包含客户列表、基础信息、本次圈客条件及该客户命中原因；话术和诊断素材在清单内预览 / 使用。</p><p>支持电话、RPA 千人千面、企微一键群发千人一面。</p></div>
+          <div class="cell common"><p>按既有清单交互执行并记录服务。</p><p>企微发送成功即算成功触达；电话点击“完成服务”即算成功触达。</p><p>按对应既有流程将服务结果回传 iSMP。</p></div>
+
+          <div class="lane-name">合规审查<small>公司合规审查能力</small></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell branch sop"><span class="branch-label">SOP 链路</span><p>不改变 SOP 既有审核与合规机制。</p><p>本期不增加重复审核节点。</p></div>
+          <div class="cell branch review"><span class="branch-label">自定义服务初审</span><p>电话 / RPA 按客户内容单元审查；一键群发按统一文案及素材组合审查。</p><p><strong>通过内容</strong>才进入通用清单；未通过内容不展示、不发送。</p><p>部分未通过反馈数量与原因；全部未通过时不生成清单，并反馈数量与原因。</p></div>
+          <div class="cell common"><p>员工进入清单后编辑内容不再触发二次合规审查。</p><p>留存初审版本、编辑后的执行版本和实际发送记录。</p></div>
+
+          <div class="lane-name">iSMP<small>公司内部系统</small></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell empty"></div>
+          <div class="cell branch sop"><span class="branch-label">既有 SOP</span><p>服务结果按 SOP 既有逻辑回传。</p></div>
+          <div class="cell branch custom"><span class="branch-label">自定义服务</span><p>接收通用清单回传的服务结果和自由圈客追溯信息。</p><p>回传失败保留待回传状态，可按既有能力重试。</p></div>
+          <div class="cell common"><p>回传成功后，本次服务流程完成。</p><p>本期复用现有结果分类，不新增服务结果选择流程。</p></div>
+        </div>
+        <div class="subhead"><h2>合规审核时可重点核对的共同控制点</h2><p>适用于图中“已有 SOP / 自定义服务”两条链路的边界说明</p></div>
+        <div class="controls">
+          <article class="control data"><h3>数据使用范围</h3><p>圈客结果默认使用 Workbuddy 客户基础信息及本次命中依据；其他画像由员工明确指定，并须已接入、具备权限且符合合规要求。模型不得虚构缺失数据或诊断结论。</p></article>
+          <article class="control privacy"><h3>GWork 展示脱敏</h3><p>本地化版可按权限展示单客信息；非本地化版仅展示客群聚合信息，不定位到单个客户。脱敏范围限于 GWork；浏览器内部服务清单按既有权限展示。</p></article>
+          <article class="control contact"><h3>近期联系客户</h3><p>当日已联系、近 7 日已联系均作标记，不自动排除；员工决定是否继续服务。服务包生成前再次校验最新联系记录。</p></article>
+          <article class="control audit"><h3>内容生成与追溯</h3><p>只有员工选择自定义服务时生成新话术 / 素材并做初始审查。清单不再次生成；编辑不触发二次审查，但初审版本、编辑版本与执行结果均留痕。</p></article>
+        </div>
+      </div>
+    </section>
+    <p class="foot">说明：本图用于说明员工在既有 GWork、浏览器服务清单及内部系统之间的操作与责任边界，不代表 GWork 新增页面，也不改变已有 SOP 服务清单的流程。</p>
+  </main>
+  <script>
+    let scale=1;
+    const diagram=document.getElementById('diagram');
+    const viewer=document.getElementById('viewer');
+    function renderScale(){diagram.style.zoom=scale;document.getElementById('zoomLabel').textContent=Math.round(scale*100)+'%'}
+    function zoom(delta){scale=Math.max(.65,Math.min(1.5,scale+delta));renderScale()}
+    function fitWidth(){const available=viewer.clientWidth-30;scale=Math.max(.65,Math.min(1,available/1510));renderScale();viewer.scrollLeft=0}
+  </script>
+</body>
+</html>
